@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>عيد ميلاد سعيد — Countdown</title>
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#0f1724;
+      --accent:#ff6b6b;
+      --accent2:#ffd166;
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box;font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif}
+    html,body{height:100%;margin:0;background: radial-gradient(circle at 10% 10%, #12213a 0%, var(--bg) 40%), linear-gradient(180deg, rgba(0,0,0,0.2), transparent);color:#fff}
+    .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px}
+    .card{width:920px;max-width:96%;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:18px;padding:28px;box-shadow:0 12px 40px rgba(2,6,23,0.6);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+    .confetti{position:absolute;inset:0;pointer-events:none}
+    .heading{display:flex;gap:18px;align-items:center}
+    .title{font-size:clamp(20px,4vw,36px);line-height:1;font-weight:700;display:flex;flex-direction:column}
+    .title .en{font-size:1.15em;color:var(--accent2);letter-spacing:1px}
+    .title .ar{font-size:0.75em;color:#ddd;opacity:0.9;margin-top:6px}
+    .cake{width:140px;height:140px;flex:0 0 140px;overflow:hidden;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,0.4)}
+    .cake img{width:100%;height:100%;object-fit:cover}
+    .content{display:flex;gap:20px;margin-top:22px;align-items:center}
+    .countdown{flex:1;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    .time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .time-card{background:var(--glass);padding:14px;border-radius:10px;text-align:center;backdrop-filter: blur(6px)}
+    .time-card .num{font-size:1.8rem;font-weight:700}
+    .time-card .lbl{font-size:0.8rem;opacity:0.8;margin-top:6px}
+    .message{width:260px;flex-shrink:0;padding:18px;border-radius:12px;background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));text-align:center}
+    .message h2{margin:0 0 8px 0;color:var(--accent);}
+    .message p{margin:0 0 12px 0;line-height:1.3}
+    .btns{display:flex;gap:10px;justify-content:center}
+    .btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer;background:linear-gradient(90deg,var(--accent) 0%, var(--accent2) 100%);color:#082032;font-weight:700}
+    footer{margin-top:16px;text-align:center;color:#9fb0c8;font-size:0.9rem}
+    .sparkle{position:absolute;right:-40px;top:-40px;filter:blur(8px);opacity:0.12}
+    @media(max-width:720px){.content{flex-direction:column}.message{width:100%}}
+    #finalImage{display:none;max-width:90%;border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="mainCard">
+      <canvas id="confetti" class="confetti"></canvas>
+      <div class="heading">
+        <div class="cake" aria-hidden>
+          <img id="coverImg" src="https://c.top4top.io/p_3539i99iu1.jpg" alt="Birthday Image"/>
+        </div>
+        <div class="title" dir="rtl">
+          <div class="en">Happy birthday, programmer 🎉</div>
+          <div class="ar">عيد ميلاد سعيد للمبرمج — كل سنة وأنت بخير!</div>
+        </div>
+        <img class="sparkle" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><g fill='%23ffd166' opacity='0.9'><circle cx='10' cy='10' r='4'/><circle cx='110' cy='30' r='6'/><circle cx='50' cy='100' r='3'/></g></svg>" alt="" />
+      </div>
+
+      <div class="content">
+        <div class="countdown" dir="ltr">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Countdown to 11/09/2025 00:00</strong>
+            <small id="now"></small>
+          </div>
+          <div style="height:14px"></div>
+          <div class="time-grid" id="timeGrid">
+            <div class="time-card"><div class="num" id="days">--</div><div class="lbl">Days</div></div>
+            <div class="time-card"><div class="num" id="hours">--</div><div class="lbl">Hours</div></div>
+            <div class="time-card"><div class="num" id="minutes">--</div><div class="lbl">Minutes</div></div>
+            <div class="time-card"><div class="num" id="seconds">--</div><div class="lbl">Seconds</div></div>
+          </div>
+          <footer>Target: 11 September 2025 - 00:00</footer>
+        </div>
+
+        <div class="message" dir="rtl">
+          <h2> happy Birthday "18 yers here we go" 🎂</h2>
+          <p>أتمنى لك سنة مليئة بالنجاحات في البرمجة و مشاريع جديدة — عيد ميلاد سعيد!</p>
+          <div class="btns">
+            <button class="btn" id="party">إطلاق الاحتفال</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الصورة النهائية -->
+    <img id="finalImage" src="https://c.top4top.io/p_3540qvpol1.jpeg" alt="Happy Birthday"/>
+  </div>
+
+  <script>
+    // الهدف: 11 سبتمبر 2025 الساعة 00:00 (منتصف الليل)
+    const target = new Date(2025, 8, 11, 0, 0, 0);
+
+    const daysEl = document.getElementById('days');
+    const hoursEl = document.getElementById('hours');
+    const minsEl = document.getElementById('minutes');
+    const secsEl = document.getElementById('seconds');
+    const nowEl = document.getElementById('now');
+    const mainCard = document.getElementById('mainCard');
+    const finalImage = document.getElementById('finalImage');
+
+    function pad(n){return String(n).padStart(2,'0')}
+
+    function update(){
+      const now = new Date();
+      nowEl.textContent = now.toLocaleString();
+      const diff = target - now;
+      if(diff <= 0){
+        // انتهى العد التنازلي
+        mainCard.style.display = "none";
+        finalImage.style.display = "block";
+        return;
+      }
+      const sec = Math.floor(diff/1000) % 60;
+      const min = Math.floor(diff/1000/60) % 60;
+      const hrs = Math.floor(diff/1000/60/60) % 24;
+      const days = Math.floor(diff/1000/60/60/24);
+
+      daysEl.textContent = pad(days);
+      hoursEl.textContent = pad(hrs);
+      minsEl.textContent = pad(min);
+      secsEl.textContent = pad(sec);
+    }
+    update();
+    setInterval(update, 1000);
+
+    // confetti animation
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    function resize(){canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight}
+    window.addEventListener('resize', resize); resize();
+
+    const conf = [];
+    function rand(min,max){return Math.random()*(max-min)+min}
+    for(let i=0;i<120;i++){
+      conf.push({x:rand(0,canvas.width),y:rand(-canvas.height,canvas.height),w:rand(6,12),h:rand(6,12),vx:rand(-0.6,0.6),vy:rand(0.3,1.2),rot:rand(0,Math.PI*2),vr:rand(-0.05,0.05),c:["#ffd166","#ff6b6b","#6bcBff","#9BFFB1"][Math.floor(rand(0,4))]})
+    }
+    function frame(){
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      for(const p of conf){
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        if(p.y>canvas.height+20){p.y = rand(-200,-50); p.x = rand(0,canvas.width)}
+        ctx.save();
+        ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+        ctx.restore();
+      }
+      requestAnimationFrame(frame);
+    }
+    frame();
+
+    document.getElementById('party').addEventListener('click',()=>{
+      for(let i=0;i<200;i++){
+        conf.push({x:rand(100,canvas.width-100),y:rand(50,200),w:rand(6,12),h:rand(6,12),vx:rand(-3,3),vy:rand(-5,1),rot:rand(0,Math.PI*2),vr:rand(-0.2,0.2),c:["#ffd166","#ff6b6b","#6bcBff","#9BFFB1"][Math.floor(rand(0,4))]})
+      }
+    });
+  </script>
+</body>
+</html>
